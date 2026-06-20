@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// La seguridad de la app se maneja en la capa de la API (JWT).
+// El acceso a Firestore queda abierto en modo prueba para el backend.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
